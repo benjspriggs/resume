@@ -68,8 +68,14 @@ nav.phantom {
   visibility: hidden;
 }
 
+.toggle-menu-visibility {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 0.25em;
+}
+
 .toggle-menu-visibility .description {
-  color: red;
+  font-size: 0.75em;
 }
 
 @media screen and (max-width: 1000px) {
