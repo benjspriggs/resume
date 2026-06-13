@@ -39,7 +39,7 @@ if (window.matchMedia) {
   });
 }
 
-const toggleButtons = document.getElementsByClassName("toggle-menu-visiblity");
+const toggleButtons = document.getElementsByClassName("toggle-menu-visibility");
 
 Array.from(toggleButtons).forEach(function (button) {
   button.addEventListener("click", function () {

@@ -68,6 +68,10 @@ nav.phantom {
   visibility: hidden;
 }
 
+.toggle-menu-visibility .description {
+  color: red;
+}
+
 @media screen and (max-width: 1000px) {
   nav {
     --nav-collapsed-height: 1.35em;
