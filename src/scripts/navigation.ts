@@ -19,10 +19,10 @@ import { Menu, isSmallScreen } from "./menu.js";
       return;
     }
 
-    lastPageY = currentPageY;
-    currentPageY = window.scrollY;
-
     window.requestAnimationFrame(function () {
+      lastPageY = currentPageY;
+      currentPageY = window.scrollY;
+
       if (currentPageY > 250) {
         determineScrollDirection();
       } else {
