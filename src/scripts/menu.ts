@@ -7,25 +7,27 @@ interface MenuToggleOptions {
   animationClass: string;
 }
 
-function isSmall() {
+async function isSmall() {
   return document.documentElement.clientWidth <= 1000;
 }
 
 function memoized<T>(
-  initialValue: T,
+  initialValue: () => Promise<T>,
   updateListener: (updateCallback: (updatedValue: T) => void) => void
-): () => T {
+): () => Promise<T> {
   let lastValue = initialValue;
-  updateListener((updatedValue) => (lastValue = updatedValue));
+  updateListener((updatedValue) => (lastValue = () => Promise.resolve(updatedValue)));
   return function () {
-    return lastValue;
+    return lastValue();
   };
 }
 
-export const isSmallScreen = memoized(isSmall(), (update) => {
-  window.addEventListener("resize", function () {
-    window.requestAnimationFrame(() => {
-      update(isSmall());
+export const isSmallScreen = memoized(isSmall, (update) => {
+  window.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener("resize", function () {
+      window.requestAnimationFrame(async () => {
+        update(await isSmall());
+      });
     });
   });
 });
@@ -126,16 +128,18 @@ export class Menu {
       this.element.classList.remove(options.remove);
       this.element.classList.add(options.add);
 
-      if (isSmallScreen()) {
-        resolve();
-      } else {
+      isSmallScreen().then((isCurrentlySmall) => {
+        if (isCurrentlySmall) {
+          resolve();
+        }
+
         this.element.classList.add(options.animationClass);
         this.animationTimerHandle = setTimeout(() => {
           this.element.classList.remove(options.animationClass);
           this.animationTimerHandle = null;
           resolve();
         }, 750);
-      }
+      });
     });
   }
 
