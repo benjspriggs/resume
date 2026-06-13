@@ -9,7 +9,7 @@
     "format": "prettier --write src public",
     "serve": "http-server -c-1 public/",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "npx concurrently \"npm run watch\" \"npm run serve\""
+    "dev": "concurrently \"npm run watch\" \"npm run serve\""
   },
   "repository": {
     "type": "git",
@@ -22,6 +22,7 @@
   },
   "homepage": "https://github.com/benjspriggs/resume#readme",
   "devDependencies": {
+    "concurrently": "^10.0.3",
     "http-server": "^14.1.1",
     "prettier": "^2.8.8",
     "typescript": "^4.9.5"
