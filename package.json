@@ -8,7 +8,8 @@
     "watch": "tsc --watch",
     "format": "prettier --write src",
     "serve": "http-server -c-1 public/",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "npx concurrently \"npm run watch\" \"npm run serve\""
   },
   "repository": {
     "type": "git",
