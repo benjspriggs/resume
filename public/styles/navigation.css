@@ -23,7 +23,7 @@ nav.submenu {
   width: initial;
 }
 
-a.expander:hover ~ nav.submenu, 
+a.expander:hover ~ nav.submenu,
 a.expander:active ~ nav.submenu,
 a.expander:focus ~ nav.submenu,
 nav.submenu:hover,

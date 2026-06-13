@@ -25,7 +25,6 @@ main {
   padding-left: 5em;
   padding-right: 5em;
   padding-bottom: 5em;
-
 }
 
 footer {
@@ -68,7 +67,7 @@ ul.books {
 }
 
 ul.books > li:before {
-  content: '📚';
+  content: "📚";
   margin-right: 0.33em;
 }
 
@@ -118,4 +117,3 @@ summary > span:after {
     --emphasized-text-color: #073642;
   }
 }
-
