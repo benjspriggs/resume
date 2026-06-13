@@ -24,13 +24,15 @@ function memoized<T>(
 
 export const isSmallScreen = memoized(isSmall(), (update) => {
   window.addEventListener("resize", function () {
-    update(isSmall());
+    window.requestAnimationFrame(() => {
+      update(isSmall());
+    });
   });
 });
 
 export class Menu {
   private isOpen = !isSmallScreen();
-  private activeAction: Promise<void> = null;
+  private activeAction: Promise<void> | null = null;
   private animationTimerHandle: number | null = null;
   private elementPhantom: HTMLAnchorElement;
 
@@ -169,8 +171,9 @@ export class Menu {
   }
 
   private addPhantomToDOM() {
-    if (!this.elementPhantom.parentElement) {
-      this.element.parentElement.insertBefore(
+    const parentElement = this.elementPhantom.parentElement;
+    if (parentElement) {
+      parentElement.insertBefore(
         this.elementPhantom,
         this.element.nextSibling
       );
