@@ -7,5 +7,5 @@ A resume.
 ## how do I...?
 
 ```bash
-$ npm run serve
+$ npm run build && npm run serve
 ```
