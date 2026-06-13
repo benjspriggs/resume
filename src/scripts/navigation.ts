@@ -1,48 +1,41 @@
 import { Menu, isSmallScreen } from "./menu.js";
 
-let lastPageY = window.scrollY;
-let currentPageY = lastPageY;
-let shouldUseScrollVisibility = !isSmallScreen();
-const mainMenu = document.getElementById("main-menu") as HTMLAnchorElement;
-const menu = new Menu(mainMenu);
+(() => {
+  let lastPageY = window.scrollY;
+  let currentPageY = lastPageY;
+  const mainMenu = document.getElementById("main-menu") as HTMLAnchorElement;
+  const menu = new Menu(mainMenu);
 
-function determineScrollDirection() {
-  if (currentPageY > lastPageY) {
-    menu.close();
-  } else {
-    menu.open();
-  }
-}
-
-window.onscroll = function () {
-  if (!shouldUseScrollVisibility) {
-    return;
-  }
-
-  lastPageY = currentPageY;
-  currentPageY = window.scrollY;
-
-  window.requestAnimationFrame(function () {
-    if (currentPageY > 250) {
-      determineScrollDirection();
+  function determineScrollDirection() {
+    if (currentPageY > lastPageY) {
+      menu.close();
     } else {
-      menu.attach();
+      menu.open();
     }
+  }
+
+  window.addEventListener("scroll", async () => {
+    if (await isSmallScreen()) {
+      return;
+    }
+
+    lastPageY = currentPageY;
+    currentPageY = window.scrollY;
+
+    window.requestAnimationFrame(function () {
+      if (currentPageY > 250) {
+        determineScrollDirection();
+      } else {
+        menu.attach();
+      }
+    });
   });
-};
 
-if (window.matchMedia) {
-  const smallScreenQuery = window.matchMedia("screen and (max-width: 1000px)");
+  const toggleButtons = document.getElementsByClassName("toggle-menu-visibility");
 
-  smallScreenQuery.addEventListener("change", function (event) {
-    shouldUseScrollVisibility = !event.matches;
+  Array.from(toggleButtons).forEach(function (button) {
+    button.addEventListener("click", function () {
+      menu.toggle();
+    });
   });
-}
-
-const toggleButtons = document.getElementsByClassName("toggle-menu-visibility");
-
-Array.from(toggleButtons).forEach(function (button) {
-  button.addEventListener("click", function () {
-    menu.toggle();
-  });
-});
+})();
